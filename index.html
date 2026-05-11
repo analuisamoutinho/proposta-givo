@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Estratégica · Givo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #cc0064;
+    --primary-dark: #a3004f;
+    --primary-light: #ff4d79;
+    --primary-pale: #ffdadc;
+    --primary-ultra: #fff0f3;
+    --bg: #f8f8f8;
+    --bg-white: #ffffff;
+    --fg: #090909;
+    --fg-muted: #555555;
+    --fg-subtle: #888888;
+    --border: #e1e1e1;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER — identidade Givo: fundo claro, tipografia preta + rosa */
+  .cover {
+    background: #f0f0f0;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* navbar interna */
+  .cover-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem clamp(1.5rem, 5vw, 4rem);
+    background: rgba(240,240,240,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    position: sticky; top: 0; z-index: 10;
+  }
+
+  .cover-logo { display: flex; align-items: center; gap: 0.4rem; }
+
+  /* Logo texto estilo Givo — rosa + preto */
+  .logo-text {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .logo-text .logo-o {
+    position: relative;
+    display: inline-block;
+  }
+
+  .logo-text .logo-o::after {
+    content: '˘';
+    position: absolute;
+    top: -0.45em;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.55em;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .cover-pill {
+    background: var(--primary-pale);
+    border: none;
+    color: var(--primary);
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.06em; padding: 0.32rem 0.85rem;
+    border-radius: 100px; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+
+  .cover-pill::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cover-nav-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.82rem; font-weight: 500; color: var(--fg-muted);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.82rem; font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--primary-dark); }
+
+  /* hero body */
+  .cover-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    padding: clamp(3rem, 8vh, 5rem) clamp(1.5rem, 5vw, 4rem);
+    position: relative; z-index: 2;
+  }
+
+  @media (max-width: 700px) {
+    .cover-body { grid-template-columns: 1fr; }
+    .cover-visual { display: none; }
+  }
+
+  .cover-left {}
+
+  .cover-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.68rem; font-weight: 700;
+    color: var(--primary); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    background: var(--primary-pale);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+  }
+
+  .cover-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cover-title {
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: var(--fg);
+    margin-bottom: 1.4rem;
+  }
+
+  .cover-title span {
+    color: var(--primary);
+  }
+
+  .cover-sub {
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-weight: 400;
+    color: var(--fg-muted);
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .cover-actions {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.9rem; font-weight: 700;
+    padding: 0.75rem 1.6rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--fg);
+    font-size: 0.9rem; font-weight: 600;
+    padding: 0.72rem 1.5rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover { border-color: var(--fg-muted); transform: translateY(-1px); }
+
+  /* produto grid visual lado direito */
+  .cover-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .vis-card {
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    aspect-ratio: 1;
+  }
+
+  .vis-card:nth-child(1) { background: #f0dbd6; }
+  .vis-card:nth-child(2) { background: #e8e8e8; }
+  .vis-card:nth-child(3) { background: #e4e4e4; }
+  .vis-card:nth-child(4) { background: #ebe4d8; }
+  .vis-card svg { width: 62%; height: 62%; }
+
+  /* cover footer / metadados */
+  .cover-footer {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    border-top: 1px solid rgba(0,0,0,0.07);
+    background: rgba(240,240,240,0.6);
+  }
+
+  .cover-meta { display: flex; flex-direction: column; gap: 0.15rem; }
+  .meta-label { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-subtle); }
+  .meta-value { font-size: 0.82rem; font-weight: 600; color: var(--fg); }
+
+  /* SECTIONS */
+  .section { padding: clamp(3rem, 8vw, 5.5rem) clamp(1.5rem, 5vw, 4rem); }
+  .section-white { background: var(--bg-white); }
+  .section-gray { background: var(--bg); }
+  .section-dark { background: var(--fg); }
+
+  .section-header { margin-bottom: 2.5rem; max-width: 620px; }
+  .section-header.centered { max-width: none; text-align: center; margin-left: auto; margin-right: auto; }
+
+  .label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.66rem; font-weight: 600; color: var(--primary);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.85rem;
+  }
+  .label-dot { width: 5px; height: 5px; background: var(--primary); border-radius: 50%; flex-shrink: 0; }
+
+  h2 {
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.025em;
+    line-height: 1.1; color: var(--fg); margin-bottom: 0.9rem;
+  }
+  h2.light { color: #ffffff; }
+
+  .lead { font-size: 0.95rem; color: var(--fg-muted); line-height: 1.7; max-width: 560px; }
+  .lead.light { color: rgba(255,255,255,0.5); }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-white); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: clamp(1.3rem, 3vw, 1.8rem);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { border-color: rgba(204,0,100,0.28); box-shadow: 0 4px 20px rgba(204,0,100,0.07); }
+
+  /* GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+
+  @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* VISION */
+  .vision-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  @media (max-width: 768px) { .vision-layout { grid-template-columns: 1fr; } }
+
+  .vision-quote-block {
+    background: linear-gradient(135deg, var(--primary-ultra), #fff);
+    border: 1px solid rgba(204,0,100,0.14);
+    border-radius: var(--radius-lg); padding: 2rem;
+    position: relative; margin-bottom: 1rem;
+  }
+  .vision-quote-block::before {
+    content: '"'; position: absolute;
+    top: -0.4rem; left: 1.2rem;
+    font-size: 5rem; color: var(--primary); opacity: 0.15;
+    font-family: Georgia, serif; line-height: 1;
+  }
+  .vision-quote { font-size: clamp(1rem, 2.2vw, 1.2rem); font-weight: 500; line-height: 1.5; color: var(--fg); position: relative; z-index: 1; padding-top: 0.8rem; }
+
+  .stat-row { display: flex; flex-direction: column; gap: 0.75rem; }
+  .stat-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--bg-white); border: 1px solid var(--border);
+    border-radius: var(--radius); transition: border-color 0.2s;
+  }
+  .stat-item:hover { border-color: rgba(204,0,100,0.28); }
+  .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--primary); letter-spacing: -0.03em; min-width: 52px; flex-shrink: 0; }
+  .stat-text { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+
+  /* DIFF */
+  .diff-item .icon {
+    width: 38px; height: 38px;
+    background: var(--primary-ultra); border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; margin-bottom: 0.9rem;
+    border: 1px solid rgba(204,0,100,0.13);
+  }
+  .diff-item h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--fg); }
+  .diff-item p { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.62; }
+
+  /* TABLE */
+  .table-wrapper { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-top: 2rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--bg-white); min-width: 460px; }
+  th { padding: 0.8rem 1.1rem; text-align: left; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--fg-subtle); border-bottom: 1px solid var(--border); background: var(--bg); white-space: nowrap; }
+  td { padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border); color: var(--fg); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+  .bar-wrap { width: 90px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 3px; }
+  .cpc-badge { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.18rem 0.55rem; font-size: 0.74rem; font-weight: 500; color: var(--fg-muted); white-space: nowrap; }
+
+  /* CHANNELS */
+  .channel-card {
+    border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2rem);
+    border: 1px solid var(--border); background: var(--bg-white);
+    transition: border-color 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
+  }
+  .channel-card:hover { border-color: rgba(204,0,100,0.32); box-shadow: 0 8px 28px rgba(204,0,100,0.09); }
+  .accent-bar { height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 3px; margin-bottom: 1.3rem; }
+  .channel-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); margin-bottom: 0.22rem; }
+  .channel-role { font-size: 0.68rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.9rem; display: block; }
+  .channel-desc { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.65; margin-bottom: 1.1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+  .tag { font-size: 0.65rem; font-weight: 500; padding: 0.22rem 0.65rem; background: var(--bg); border: 1px solid var(--border); border-radius: 100px; color: var(--fg-muted); }
+  .channel-pct { padding-top: 1.1rem; border-top: 1px solid var(--border); display: flex; align-items: baseline; gap: 0.5rem; }
+  .pct-num { font-size: 2rem; font-weight: 700; color: var(--primary); letter-spacing: -0.04em; line-height: 1; }
+  .pct-label { font-size: 0.76rem; color: var(--fg-subtle); }
+
+  /* CREATIVES */
+  .creative-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.4rem; transition: border-color 0.2s; }
+  .creative-card:hover { border-color: rgba(204,0,100,0.28); }
+  .creative-num { font-size: 0.62rem; font-weight: 700; color: var(--primary); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.65rem; display: block; }
+  .creative-card h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.45rem; color: var(--fg); }
+  .creative-card p { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.62; }
+
+  /* FUNNEL */
+  .funnel-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+  @media (max-width: 640px) { .funnel-grid { grid-template-columns: 1fr; } }
+  .funnel-stage { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.4rem; transition: border-color 0.2s; position: relative; overflow: hidden; }
+  .funnel-stage::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); opacity: 0; transition: opacity 0.2s; }
+  .funnel-stage:hover::before { opacity: 1; }
+  .funnel-stage:hover { border-color: rgba(204,0,100,0.28); }
+  .stage-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary); margin-bottom: 0.35rem; }
+  .funnel-stage h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.9rem; color: var(--fg); }
+  .funnel-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .funnel-list li { font-size: 0.79rem; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.4; }
+  .funnel-list li::before { content: '→'; color: var(--primary); font-size: 0.72rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* BUDGET */
+  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  @media (max-width: 620px) { .budget-grid { grid-template-columns: 1fr; } }
+  .budget-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2rem); }
+  .budget-card.featured { background: var(--fg); border-color: rgba(204,0,100,0.3); }
+  .budget-card:hover:not(.featured) { border-color: rgba(204,0,100,0.32); }
+  .budget-phase-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--primary); margin-bottom: 0.7rem; display: block; }
+  .budget-card.featured .budget-phase-label { color: var(--primary-light); }
+  .budget-amount { font-size: clamp(1.6rem, 4.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--fg); margin-bottom: 0.35rem; }
+  .budget-card.featured .budget-amount { color: #fff; }
+  .budget-desc { font-size: 0.78rem; color: var(--fg-subtle); margin-bottom: 1.3rem; }
+  .budget-card.featured .budget-desc { color: rgba(255,255,255,0.38); }
+  .goal-list { list-style: none; display: flex; flex-direction: column; gap: 0.48rem; }
+  .goal-list li { font-size: 0.8rem; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.4; }
+  .goal-list li::before { content: ''; width: 5px; height: 5px; background: var(--primary); border-radius: 50%; flex-shrink: 0; margin-top: 0.44rem; }
+  .budget-card.featured .goal-list li { color: rgba(255,255,255,0.62); }
+  .budget-card.featured .goal-list li::before { background: var(--primary-light); }
+
+  .dist-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem 1.8rem; margin-top: 1rem; }
+  .dist-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-subtle); margin-bottom: 1.2rem; }
+  .dist-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+  .dist-name { font-size: 0.8rem; font-weight: 500; width: 90px; flex-shrink: 0; color: var(--fg); }
+  .dist-track { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .dist-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 4px; width: 0; transition: width 1.1s cubic-bezier(0.4,0,0.2,1); }
+  .dist-pct { font-size: 0.88rem; font-weight: 700; color: var(--primary); width: 36px; text-align: right; }
+
+  /* FEES */
+  .fees-hero { text-align: center; padding: clamp(1.5rem, 4vw, 2.5rem) 0; }
+  .fees-amount-big { font-size: clamp(3.5rem, 12vw, 7rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.65)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.4rem; }
+  .fees-sub { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.3); margin-bottom: 2.2rem; }
+  .pills-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 680px; margin: 0 auto; }
+  .pill { font-size: 0.7rem; font-weight: 500; padding: 0.38rem 0.95rem; border-radius: 100px; border: 1px solid rgba(204,0,100,0.28); color: rgba(255,255,255,0.65); background: rgba(204,0,100,0.1); }
+  .fees-note { font-size: 0.8rem; color: rgba(255,255,255,0.3); font-style: italic; text-align: center; margin-top: 1.8rem; }
+
+  /* METHOD */
+  .method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .method-step { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.4rem; transition: border-color 0.2s, background 0.2s; }
+  .method-step:hover { border-color: rgba(204,0,100,0.28); background: var(--bg-white); }
+  .step-badge { width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: #fff; margin-bottom: 0.9rem; }
+  .method-step h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--fg); }
+  .method-step p { font-size: 0.78rem; color: var(--fg-muted); line-height: 1.62; }
+
+  /* NEXT */
+  .next-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; max-width: 680px; margin-top: 2rem; background: var(--bg-white); }
+  .next-item { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  .next-item:last-child { border-bottom: none; }
+  .next-item:hover { background: var(--primary-ultra); }
+  .next-num { width: 54px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem; font-weight: 700; color: var(--primary); border-right: 1px solid var(--border); background: var(--bg); transition: background 0.2s, color 0.2s; }
+  .next-item:hover .next-num { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .next-content { padding: 1.05rem 1.3rem; flex: 1; }
+  .next-content h3 { font-size: 0.88rem; font-weight: 600; color: var(--fg); margin-bottom: 0.18rem; }
+  .next-content p { font-size: 0.76rem; color: var(--fg-muted); line-height: 1.5; }
+
+  /* MARKET */
+  .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 720px) { .market-grid { grid-template-columns: 1fr; } }
+  .highlight-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .highlight-item { display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); }
+  .hl-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .hl-text { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+  .hl-text strong { color: var(--primary-light); font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: var(--fg); padding: 1.8rem clamp(1.5rem, 5vw, 4rem); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-left { display: flex; align-items: center; gap: 0.6rem; }
+  .footer-copy { font-size: 0.7rem; color: rgba(255,255,255,0.28); }
+
+  /* FADE */
+  .fade { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+
+  <nav class="cover-nav">
+    <div class="cover-logo">
+      <span class="logo-text">giv<span class="logo-o">o</span></span>
+    </div>
+    <div class="cover-nav-right">
+      <div class="cover-pill">Proposta Estratégica · 2026</div>
+    </div>
+  </nav>
+
+  <div class="cover-body">
+    <!-- Lado esquerdo: texto -->
+    <div class="cover-left">
+      <div class="cover-tag">Do Gift ao Growth</div>
+      <h1 class="cover-title">
+        Plano de<br>
+        Expansão de<br>
+        <span>Mercado</span>
+      </h1>
+      <p class="cover-sub">
+        Estratégia de aquisição para gifting corporativo, PME e assinaturas recorrentes.
+      </p>
+      <div class="cover-actions">
+        <a href="#midia" class="btn-primary">Estratégia de Mídia</a>
+        <a href="#investimento" class="btn-secondary">Ver Investimentos</a>
+      </div>
+    </div>
+
+    <!-- Lado direito: grid visual de produtos -->
+    <div class="cover-visual">
+
+      <!-- Caderno -->
+      <div class="vis-card">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="44" height="60" rx="3" fill="#c9a49e"/>
+          <rect x="22" y="10" width="40" height="60" rx="3" fill="#d9b5af"/>
+          <rect x="18" y="10" width="6" height="60" rx="2" fill="#b8908a"/>
+          <rect x="28" y="28" width="24" height="1.5" rx="1" fill="rgba(255,255,255,0.55)"/>
+          <rect x="28" y="33" width="18" height="1.5" rx="1" fill="rgba(255,255,255,0.4)"/>
+          <rect x="28" y="38" width="21" height="1.5" rx="1" fill="rgba(255,255,255,0.4)"/>
+          <rect x="39" y="10" width="2" height="60" rx="1" fill="#a07870"/>
+        </svg>
+      </div>
+
+      <!-- Caneca -->
+      <div class="vis-card">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="28" width="34" height="30" rx="4" fill="#d8d8d8"/>
+          <rect x="20" y="30" width="30" height="26" rx="3" fill="#e8e8e8"/>
+          <path d="M52 36 Q64 36 64 43 Q64 50 52 50" stroke="#d0d0d0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <rect x="26" y="39" width="18" height="7" rx="1.5" fill="rgba(0,0,0,0.06)"/>
+          <rect x="18" y="26" width="34" height="4" rx="2" fill="#cccccc"/>
+        </svg>
+      </div>
+
+      <!-- Camiseta -->
+      <div class="vis-card">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 18 L20 28 L28 30 L28 62 L52 62 L52 30 L60 28 L52 18 Q48 22 40 22 Q32 22 28 18Z" fill="#e0e0e0"/>
+          <path d="M34 18 Q37 24 40 24 Q43 24 46 18" stroke="#cacaca" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="35" y="34" width="10" height="1.2" rx="0.6" fill="rgba(0,0,0,0.12)"/>
+        </svg>
+      </div>
+
+      <!-- Caixa kit -->
+      <div class="vis-card">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="38" width="48" height="30" rx="3" fill="#c8b89a"/>
+          <rect x="14" y="30" width="52" height="12" rx="3" fill="#d4c4a8"/>
+          <rect x="37" y="30" width="6" height="38" rx="1" fill="#cc0064" opacity="0.65"/>
+          <rect x="14" y="43" width="52" height="4" rx="0" fill="#cc0064" opacity="0.65"/>
+          <path d="M34 30 Q32 22 36 24 Q40 26 40 30" fill="#e0487a" opacity="0.75"/>
+          <path d="M46 30 Q48 22 44 24 Q40 26 40 30" fill="#e0487a" opacity="0.75"/>
+          <circle cx="40" cy="30" r="3" fill="#cc0064" opacity="0.9"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-meta">
+      <span class="meta-label">Preparado para</span>
+      <span class="meta-value">Givo</span>
+    </div>
+    <div class="cover-meta">
+      <span class="meta-label">Gestão</span>
+      <span class="meta-value">CASE · Performance &amp; Estratégia</span>
+    </div>
+    <div class="cover-meta">
+      <span class="meta-label">Data</span>
+      <span class="meta-value">Maio · 2026</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- VISÃO ESTRATÉGICA -->
+<section class="section section-white fade">
+  <div class="vision-layout">
+    <div>
+      <div class="section-header">
+        <div class="label"><span class="label-dot"></span>Visão Estratégica</div>
+        <h2>O mercado corporativo mudou</h2>
+        <p class="lead">Empresas não buscam mais brindes. Elas buscam experiência, relacionamento, cultura e conexão real com clientes e colaboradores.</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--fg-muted);line-height:1.7;margin-bottom:0.9rem;">A Givo não deve se posicionar como "empresa de brindes". O posicionamento correto é: <strong style="color:var(--fg);">plataforma de gifting corporativo e experiência de marca.</strong></p>
+      <p style="font-size:0.88rem;color:var(--fg-muted);line-height:1.7;">Isso muda tudo: percepção de valor, ticket médio, autoridade de marca e potencial de escala nacional.</p>
+    </div>
+    <div>
+      <div class="vision-quote-block">
+        <p class="vision-quote">A Givo não é uma empresa de brindes. É uma plataforma tecnológica de experiência corporativa.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-text">da mensalidade retorna em crédito — reduz objeção de entrada e cria recorrência natural</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3D</div>
+          <div class="stat-text">Personalização em tempo real — diferencial visual que gera conteúdo orgânico a cada unboxing</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">+500</div>
+          <div class="stat-text">empresas já confiam na Givo — base de prova social pronta para escalar as campanhas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="section section-gray fade">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>O Diferencial Givo</div>
+    <h2>Uma infraestrutura completa de gifting</h2>
+    <p class="lead">A maioria do mercado vende brindes. A Givo constrói algo muito maior.</p>
+  </div>
+  <div class="grid-auto">
+    <div class="card diff-item"><div class="icon">⬡</div><h3>Plataforma Tecnológica Própria</h3><p>Gestão centralizada, experiência digital e escalabilidade. A Givo já nasce com a estrutura — sem depender de terceiros para crescer.</p></div>
+    <div class="card diff-item"><div class="icon">✦</div><h3>Personalização Inteligente 3D</h3><p>Visualização 3D e customização em tempo real. Percepção premium que diferencia desde o primeiro contato visual.</p></div>
+    <div class="card diff-item"><div class="icon">◎</div><h3>Produção &amp; Logística Própria</h3><p>Controle de qualidade, padronização e operação centralizada. A mesma estrutura de grandes marcas, para PMEs.</p></div>
+    <div class="card diff-item"><div class="icon">↺</div><h3>Modelo Assinatura + Crédito</h3><p>100% do valor mensal retorna em crédito. Elimina a principal objeção de compra e aumenta o valor percebido.</p></div>
+    <div class="card diff-item"><div class="icon">◇</div><h3>Múltiplos Públicos</h3><p>Empresas (RH, onboarding, cultura), agências parceiras e creators — múltiplas fontes de receita numa só plataforma.</p></div>
+    <div class="card diff-item"><div class="icon">⟳</div><h3>Programa de Parceria</h3><p>Agências recebem a comissão que seria paga a vendedores internos — canal de aquisição indireta de alto potencial.</p></div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section class="section section-dark fade">
+  <div class="section-header">
+    <div class="label" style="color:var(--primary-light)"><span class="label-dot" style="background:var(--primary-light)"></span>Oportunidade de Mercado</div>
+    <h2 class="light">Mercado ativo. Demanda real.</h2>
+    <p class="lead light">O gifting corporativo, employee experience e onboarding crescem de forma acelerada. Empresas buscam cada vez mais retenção, cultura e diferenciação.</p>
+  </div>
+  <div class="market-grid">
+    <div>
+      <p style="font-size:0.86rem;color:rgba(255,255,255,0.52);line-height:1.7;margin-bottom:1.4rem;">A Givo não compete apenas por preço. Compete por experiência, tecnologia e estrutura — isso reduz o CPL e aumenta a conversão de forma orgânica.</p>
+      <div class="highlight-list">
+        <div class="highlight-item"><span class="hl-icon">📦</span><span class="hl-text"><strong>Onboarding e kits de boas-vindas</strong> estão entre as principais demandas de RH em empresas em crescimento</span></div>
+        <div class="highlight-item"><span class="hl-icon">🎯</span><span class="hl-text"><strong>Brindes personalizados premium</strong> têm CPCs elevados — sinal de alta intenção e mercado organizado</span></div>
+        <div class="highlight-item"><span class="hl-icon">🔄</span><span class="hl-text"><strong>Assinatura de gifting</strong> é praticamente inexistente no segmento — oportunidade de ser o primeiro</span></div>
+      </div>
+    </div>
+    <div class="table-wrapper" style="border-color:rgba(255,255,255,0.09)">
+      <table style="background:#111; min-width:320px;">
+        <thead><tr>
+          <th style="background:#0d0d0d;color:rgba(255,255,255,0.38)">Palavra-chave</th>
+          <th style="background:#0d0d0d;color:rgba(255,255,255,0.38)">Volume/mês</th>
+          <th style="background:#0d0d0d;color:rgba(255,255,255,0.38)">Vol.</th>
+          <th style="background:#0d0d0d;color:rgba(255,255,255,0.38)">CPC</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:rgba(255,255,255,0.78);border-color:rgba(255,255,255,0.06)">brindes personalizados</td><td style="color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.06)">30.000+</td><td style="border-color:rgba(255,255,255,0.06)"><div class="bar-wrap" style="background:rgba(255,255,255,0.1)"><div class="bar-fill" style="width:100%"></div></div></td><td style="border-color:rgba(255,255,255,0.06)"><span class="cpc-badge" style="background:#1a1a1a;border-color:rgba(255,255,255,0.09);color:rgba(255,255,255,0.45)">R$2–R$7</span></td></tr>
+          <tr><td style="color:rgba(255,255,255,0.78);border-color:rgba(255,255,255,0.06)">brindes corporativos</td><td style="color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.06)">20.000+</td><td style="border-color:rgba(255,255,255,0.06)"><div class="bar-wrap" style="background:rgba(255,255,255,0.1)"><div class="bar-fill" style="width:67%"></div></div></td><td style="border-color:rgba(255,255,255,0.06)"><span class="cpc-badge" style="background:#1a1a1a;border-color:rgba(255,255,255,0.09);color:rgba(255,255,255,0.45)">R$2–R$8</span></td></tr>
+          <tr><td style="color:rgba(255,255,255,0.78);border-color:rgba(255,255,255,0.06)">kits corporativos</td><td style="color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.06)">8.000+</td><td style="border-color:rgba(255,255,255,0.06)"><div class="bar-wrap" style="background:rgba(255,255,255,0.1)"><div class="bar-fill" style="width:27%"></div></div></td><td style="border-color:rgba(255,255,255,0.06)"><span class="cpc-badge" style="background:#1a1a1a;border-color:rgba(255,255,255,0.09);color:rgba(255,255,255,0.45)">R$3–R$9</span></td></tr>
+          <tr><td style="color:rgba(255,255,255,0.78);border-color:rgba(255,255,255,0.06)">kits boas-vindas empresa</td><td style="color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.06)">5.000+</td><td style="border-color:rgba(255,255,255,0.06)"><div class="bar-wrap" style="background:rgba(255,255,255,0.1)"><div class="bar-fill" style="width:17%"></div></div></td><td style="border-color:rgba(255,255,255,0.06)"><span class="cpc-badge" style="background:#1a1a1a;border-color:rgba(255,255,255,0.09);color:rgba(255,255,255,0.45)">R$4–R$12</span></td></tr>
+          <tr><td style="color:rgba(255,255,255,0.78);border-color:rgba(255,255,255,0.06)">assinatura kits colaboradores</td><td style="color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.06)">Alta intenção</td><td style="border-color:rgba(255,255,255,0.06)"><div class="bar-wrap" style="background:rgba(255,255,255,0.1)"><div class="bar-fill" style="width:5%"></div></div></td><td style="border-color:rgba(255,255,255,0.06)"><span class="cpc-badge" style="background:#1a1a1a;border-color:rgba(255,255,255,0.09);color:rgba(255,255,255,0.45)">R$5–R$15</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATÉGIA DE MÍDIA -->
+<section class="section section-white fade" id="midia">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>Estratégia de Mídia</div>
+    <h2>Canais certos. Público qualificado.</h2>
+    <p class="lead">O objetivo inicial não é escalar rápido — é validar, identificar os canais mais fortes, encontrar os criativos vencedores e construir aquisição previsível.</p>
+  </div>
+  <div class="grid-2">
+    <div class="channel-card">
+      <div class="accent-bar"></div>
+      <div class="channel-name">Meta Ads</div>
+      <span class="channel-role">Impacto visual · Topo de funil</span>
+      <p class="channel-desc">A Givo possui um dos maiores diferenciais para mídia: forte apelo visual. O Meta é o canal de maior potencial — produto que gera curiosidade imediata e conteúdo que escala organicamente.</p>
+      <div class="tags"><span class="tag">Recursos Humanos</span><span class="tag">Gestão de Pessoas</span><span class="tag">Endomarketing</span><span class="tag">Brindes Personalizados</span><span class="tag">Unboxing</span></div>
+      <div class="channel-pct"><span class="pct-num">70%</span><span class="pct-label">do investimento em mídia</span></div>
+    </div>
+    <div class="channel-card">
+      <div class="accent-bar"></div>
+      <div class="channel-name">Google Ads</div>
+      <span class="channel-role">Captura de demanda · Fundo de funil</span>
+      <p class="channel-desc">Captura quem já está buscando ativamente por kits corporativos e brindes premium. Lead mais qualificado, ciclo de venda mais curto e menor desperdício de verba.</p>
+      <div class="tags"><span class="tag">Kits de boas-vindas empresa</span><span class="tag">Brindes corporativos premium</span><span class="tag">Assinatura kits colaboradores</span></div>
+      <div class="channel-pct"><span class="pct-num">30%</span><span class="pct-label">do investimento em mídia</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem;">
+    <div style="display:flex;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:0.92rem;font-weight:600;margin-bottom:0.4rem;color:var(--fg)">Fluxo de Conversão Recomendado</div>
+        <p style="font-size:0.81rem;color:var(--fg-muted);line-height:1.65">Campanhas não devem apontar para a home. O ideal são landing pages por segmento (RH/onboarding, loja corporativa, demo 3D), com direcionamento para o time comercial via IA de qualificação no WhatsApp.</p>
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;padding-top:0.2rem">
+        <span class="tag" style="background:var(--primary-ultra);border-color:rgba(204,0,100,0.18);color:var(--primary);font-weight:600">Anúncio</span>
+        <span style="color:var(--fg-subtle);font-size:0.85rem">→</span>
+        <span class="tag" style="background:var(--primary-ultra);border-color:rgba(204,0,100,0.18);color:var(--primary);font-weight:600">Landing Page</span>
+        <span style="color:var(--fg-subtle);font-size:0.85rem">→</span>
+        <span class="tag" style="background:var(--primary-ultra);border-color:rgba(204,0,100,0.18);color:var(--primary);font-weight:600">IA WhatsApp</span>
+        <span style="color:var(--fg-subtle);font-size:0.85rem">→</span>
+        <span class="tag" style="background:var(--primary-ultra);border-color:rgba(204,0,100,0.18);color:var(--primary);font-weight:600">Comercial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRIATIVOS -->
+<section class="section section-gray fade">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>Estratégia de Criativos</div>
+    <h2>Conteúdo que converte</h2>
+    <p class="lead">A Givo tem forte apelo visual — isso permite campanhas altamente escaláveis. Os criativos são o principal driver de resultado no Meta Ads.</p>
+  </div>
+  <div class="grid-auto">
+    <div class="creative-card"><span class="creative-num">01</span><h3>Demonstração da Plataforma</h3><p>Vídeos mostrando customização 3D, troca de cores em tempo real. Gera curiosidade imediata e diferencia da concorrência desde o primeiro frame.</p></div>
+    <div class="creative-card"><span class="creative-num">02</span><h3>Unboxing Experience</h3><p>Kits Premium vs. Essencial sendo abertos. O unboxing é o maior gatilho de desejo — mostra exatamente a experiência que a empresa está comprando.</p></div>
+    <div class="creative-card"><span class="creative-num">03</span><h3>Bastidores da Operação</h3><p>Produção, controle de qualidade, logística. Constrói confiança e autoridade — mostra que é uma operação premium, não uma gráfica comum.</p></div>
+    <div class="creative-card"><span class="creative-num">04</span><h3>Prova Social</h3><p>Cases e depoimentos de empresas reais. Valida a qualidade e elimina objeções no exato momento da decisão de compra.</p></div>
+  </div>
+</section>
+
+<!-- FUNIL -->
+<section class="section section-white fade">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>Estratégia de Funil</div>
+    <h2>Jornada completa do lead</h2>
+    <p class="lead">Cada etapa tem um objetivo específico — do primeiro impacto até o fechamento comercial.</p>
+  </div>
+  <div class="funnel-grid">
+    <div class="funnel-stage"><div class="stage-label">Topo</div><h3>Awareness</h3><ul class="funnel-list"><li>Experiência de marca e gifting</li><li>Employee experience</li><li>Relacionamento corporativo</li><li>Diferenciação competitiva</li><li>Conteúdo educativo sobre gifting</li></ul></div>
+    <div class="funnel-stage"><div class="stage-label">Meio</div><h3>Consideração</h3><ul class="funnel-list"><li>Demonstrações da plataforma</li><li>Comparativos de planos</li><li>Vídeos de unboxing e bastidores</li><li>Cases de grandes marcas</li><li>Remarketing segmentado</li></ul></div>
+    <div class="funnel-stage"><div class="stage-label">Fundo</div><h3>Conversão</h3><ul class="funnel-list"><li>IA de qualificação via WhatsApp</li><li>Handoff para time comercial</li><li>Proposta personalizada</li><li>Demonstração ao vivo</li><li>Fechamento</li></ul></div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="section section-gray fade" id="investimento">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>Projeção de Investimento</div>
+    <h2>Crescimento escalonado</h2>
+    <p class="lead">Duas fases claras: validação inteligente — depois escala com previsibilidade e dados reais.</p>
+  </div>
+  <div class="budget-grid">
+    <div class="budget-card">
+      <span class="budget-phase-label">Fase 01 · Validação</span>
+      <div class="budget-amount">R$ 3.000 – 5.000</div>
+      <p class="budget-desc">Investimento mensal em mídia · Fase inicial recomendada</p>
+      <ul class="goal-list"><li>Alimentar o algoritmo com dados reais</li><li>Testar públicos e segmentações</li><li>Validar canais com melhor CPL</li><li>Identificar criativos vencedores</li><li>Gerar os primeiros leads qualificados</li></ul>
+    </div>
+    <div class="budget-card featured">
+      <span class="budget-phase-label">Fase 02 · Escala</span>
+      <div class="budget-amount">R$ 7.000 – 15.000</div>
+      <p class="budget-desc">Investimento mensal em mídia · Após validação dos canais</p>
+      <ul class="goal-list"><li>Expansão nacional das campanhas</li><li>Fortalecimento de marca</li><li>Aumento de volume de leads</li><li>Ganho de escala operacional</li><li>Crescimento acelerado e previsível</li></ul>
+    </div>
+  </div>
+  <div class="dist-card">
+    <div class="dist-label">Distribuição recomendada · Fase de Validação</div>
+    <div class="dist-row"><span class="dist-name">Meta Ads</span><div class="dist-track"><div class="dist-fill" data-w="70"></div></div><span class="dist-pct">70%</span></div>
+    <div class="dist-row"><span class="dist-name">Google Ads</span><div class="dist-track"><div class="dist-fill" data-w="30"></div></div><span class="dist-pct">30%</span></div>
+    <p style="font-size:0.76rem;color:var(--fg-subtle);margin-top:0.8rem;font-style:italic">O impacto visual é o maior driver de conversão para a Givo — por isso o Meta recebe a maior fatia. O Google captura quem já está ativamente orçando.</p>
+  </div>
+</section>
+
+<!-- HONORÁRIOS -->
+<section class="section section-dark fade">
+  <div class="section-header centered">
+    <div class="label" style="color:var(--primary-light);justify-content:center"><span class="label-dot" style="background:var(--primary-light)"></span>Honorários de Gestão</div>
+    <h2 class="light">Investimento na gestão</h2>
+  </div>
+  <div class="fees-hero">
+    <div class="fees-amount-big">R$ 1.600</div>
+    <p class="fees-sub">por mês · valor fixo independente das plataformas utilizadas</p>
+    <div class="pills-wrap">
+      <span class="pill">Gestão Google Ads</span><span class="pill">Gestão Meta Ads</span><span class="pill">Direção Criativa</span><span class="pill">Copys e Criativos</span><span class="pill">Dashboard em Tempo Real</span><span class="pill">Relatórios Semanais</span><span class="pill">Reuniões Mensais</span><span class="pill">Análise de CPL e CAC</span><span class="pill">Otimizações Contínuas</span>
+    </div>
+    <p class="fees-note">Não trabalho apenas subindo anúncios — analiso semanalmente qual vertical (RH, Vendas, Kits) está trazendo o melhor retorno real.</p>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section class="section section-white fade">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>Como Trabalhamos</div>
+    <h2>Gestão orientada a resultado</h2>
+    <p class="lead">Falamos de CPL e CAC, não de cliques. Cada decisão é baseada em dados — não em achismo.</p>
+  </div>
+  <div class="method-steps">
+    <div class="method-step"><div class="step-badge">01</div><h3>Setup Completo</h3><p>Tags, pixels, analytics e acessos. Estrutura de rastreamento correta desde o início — 3 a 5 dias após a assinatura.</p></div>
+    <div class="method-step"><div class="step-badge">02</div><h3>Lançamento Estratégico</h3><p>Campanhas no Meta e Google já segmentadas por público e objetivo. Criativos iniciais validados pelo diagnóstico de mercado.</p></div>
+    <div class="method-step"><div class="step-badge">03</div><h3>Análise Semanal</h3><p>Resumo semanal no WhatsApp com o que foi investido, o que foi gerado e o que está sendo otimizado. Sem surpresas.</p></div>
+    <div class="method-step"><div class="step-badge">04</div><h3>Reunião Mensal</h3><p>Definição dos focos do próximo mês, apresentação dos dados, ajuste de estratégia. Quinzenal se necessário.</p></div>
+    <div class="method-step"><div class="step-badge">05</div><h3>Dashboard ao Vivo</h3><p>Painel em tempo real — onde está o seu investimento e qual a qualidade dos leads chegando.</p></div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section class="section section-gray fade">
+  <div class="section-header">
+    <div class="label"><span class="label-dot"></span>Próximos Passos</div>
+    <h2>Vamos começar</h2>
+    <p class="lead">Do contrato ao lançamento em menos de uma semana. Processo simples, rápido e sem burocracia.</p>
+  </div>
+  <div class="next-list">
+    <div class="next-item"><div class="next-num">1</div><div class="next-content"><h3>Aprovação Estratégica</h3><p>Alinhamento final da proposta, definição do orçamento inicial e aprovação do escopo.</p></div></div>
+    <div class="next-item"><div class="next-num">2</div><div class="next-content"><h3>Assinatura do Contrato</h3><p>Formalização do acordo. Simples, objetivo e sem letras miúdas.</p></div></div>
+    <div class="next-item"><div class="next-num">3</div><div class="next-content"><h3>Setup de Tags e Analytics</h3><p>Recebimento dos acessos e configuração completa de rastreamento. Prazo de 3 a 5 dias úteis.</p></div></div>
+    <div class="next-item"><div class="next-num">4</div><div class="next-content"><h3>Lançamento das Campanhas</h3><p>Primeiras campanhas no ar no Meta e Google, já segmentadas e com criativos aprovados.</p></div></div>
+    <div class="next-item"><div class="next-num">5</div><div class="next-content"><h3>Primeira Análise de Performance</h3><p>Após 7 dias, primeiro relatório com dados reais. Ajustes rápidos para otimizar desde o início.</p></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span style="font-size:1.1rem;font-weight:800;color:var(--primary);letter-spacing:-0.04em">givo</span>
+  </div>
+  <span class="footer-copy">CASE · Performance. Estratégia. Escala. · Maio 2026</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e => {
+    e.forEach(x => { if (x.isIntersecting) x.target.classList.add('in'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  const barObs = new IntersectionObserver(e => {
+    e.forEach(x => {
+      if (x.isIntersecting) x.target.querySelectorAll('.dist-fill').forEach(b => {
+        setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 150);
+      });
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.dist-card').forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>
